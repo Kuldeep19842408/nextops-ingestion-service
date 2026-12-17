@@ -17,9 +17,10 @@ async def connect_db():
     """Create the asyncpg connection pool."""
     global pool
     pool = await asyncpg.create_pool(
-        dsn=settings.DATABASE_URL,
+        dsn=settings.DATABASE_URL.split("?")[0],
         min_size=2,
         max_size=10,
+        ssl="require",
     )
 
 
